@@ -19,7 +19,7 @@ cxx_compiler_version:
 docker_image:
 - quay.io/condaforge/linux-anvil-x86_64:alma10
 libopenvino_dev:
-- 2026.4.1
+- 2026.5.0
 onnxruntime_cpp:
 - 1.32.0
 target_platform:
