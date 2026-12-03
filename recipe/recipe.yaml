@@ -16,7 +16,7 @@ source:
     - patches/0003-use-stable-epcontextconfig-with-ort-1.31.patch
 
 build:
-  number: 1
+  number: 2
   skip:
     - not x86_64
     - osx
