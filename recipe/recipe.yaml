@@ -15,7 +15,7 @@ source:
     - patches/0002-option-to-skip-bundling-runtime-libraries.patch
 
 build:
-  number: 0
+  number: 1
   skip:
     - not x86_64
     - osx
