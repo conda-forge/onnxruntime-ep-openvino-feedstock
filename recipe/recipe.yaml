@@ -38,8 +38,12 @@ tests:
   - package_contents:
       files:
         - if: linux
-          then: lib/libonnxruntime_providers_openvino_plugin.so
-          else: Library/bin/onnxruntime_providers_openvino_plugin.dll
+          then:
+            - lib/libonnxruntime_providers_openvino_plugin.so
+            - share/onnxruntime/ep_plugins/onnxruntime-ep-openvino.json
+          else:
+            - Library/bin/onnxruntime_providers_openvino_plugin.dll
+            - Library/share/onnxruntime/ep_plugins/onnxruntime-ep-openvino.json
   - script:
       - python test_ep_openvino.py CPU
     requirements:

@@ -16,3 +16,12 @@ cmake --build build --target onnxruntime_providers_openvino_plugin --parallel "$
 
 mkdir -p "${PREFIX}/lib"
 cp -P build/plugin/libonnxruntime_providers_openvino_plugin.so* "${PREFIX}/lib/"
+
+mkdir -p "${PREFIX}/share/onnxruntime/ep_plugins"
+cat > "${PREFIX}/share/onnxruntime/ep_plugins/onnxruntime-ep-openvino.json" <<JSON
+{
+  "registration_name": "OpenVINOExecutionProvider",
+  "library_path": "${PREFIX}/lib/libonnxruntime_providers_openvino_plugin.so",
+  "ep_names": ["OpenVINOExecutionProvider", "OpenVINOExecutionProvider.AUTO"]
+}
+JSON
