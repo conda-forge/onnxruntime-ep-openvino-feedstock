@@ -18,3 +18,17 @@ if errorlevel 1 exit 1
 
 copy build\plugin\onnxruntime_providers_openvino_plugin.dll "%LIBRARY_BIN%\"
 if errorlevel 1 exit 1
+
+set "_MANIFEST_DIR=%LIBRARY_PREFIX%\share\onnxruntime\ep_plugins"
+if not exist "%_MANIFEST_DIR%" mkdir "%_MANIFEST_DIR%"
+if errorlevel 1 exit 1
+set "_LIBRARY=%LIBRARY_BIN:\=/%/onnxruntime_providers_openvino_plugin.dll"
+> "%_MANIFEST_DIR%\onnxruntime-ep-openvino.json" (
+  echo {
+  echo   "registration_name": "OpenVINOExecutionProvider",
+  echo   "library_path": "%_LIBRARY%",
+  echo   "ep_names": ["OpenVINOExecutionProvider", "OpenVINOExecutionProvider.AUTO"]
+  echo }
+)
+if errorlevel 1 exit 1
+type "%_MANIFEST_DIR%\onnxruntime-ep-openvino.json"
